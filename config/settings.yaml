@@ -1,0 +1,36 @@
+project_name: nogi_media_system
+author: Nogi Navi
+scraping:
+  sources:
+    - name: nogizaka_official
+      url: https://www.nogizaka46.com/news/
+      selector: article.news__item
+    - name: modelpress
+      url: https://mdpr.jp/nogizaka46
+      selector: div.mdprPost
+    - name: fan_blog_rss
+      url: https://example.com/rss/nogi
+      selector: item
+  rss_feeds:
+    - name: google_news
+      url: https://news.google.com/rss/search?q=%E4%B9%83%E6%9C%A8%E5%9D%8246&hl=ja&gl=JP&ceid=JP:ja
+sns_links:
+  X (Twitter): https://twitter.com/nogizaka46
+  Instagram: https://www.instagram.com/nogizaka46
+  YouTube: https://www.youtube.com/user/nogizaka46SMEJ
+  TikTok: https://www.tiktok.com/@nogizaka46_official
+wordpress:
+  base_url: https://example.com/wp-json/wp/v2
+  application_password: YOUR_APP_PASSWORD
+  user: YOUR_USERNAME
+  default_status: draft
+merchandise:
+  items:
+    - name: 乃木坂46 公式ペンライト
+      feature: メンバーカラーに瞬時に切り替えられる最新モデル
+      price: "¥3,800"
+      url: https://example.com/goods/penlight
+    - name: メンバー別アクリルスタンド
+      feature: デスク周りを彩るコレクションアイテム
+      price: "¥1,800"
+      url: https://example.com/goods/acrysta

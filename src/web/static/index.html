@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nogi Weekly Remix</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #e9edcb;
+      --surface: #f6f8d9;
+      --surface-strong: #e3e7c2;
+      --border: #cdd4a6;
+      --text: #3f4a28;
+      --text-muted: #6a7450;
+      --accent: #455d30;
+      --accent-dark: #30441d;
+      --pill: #dfe6b6;
+      font-family: 'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .topbar {
+      width: min(1100px, 100%);
+      padding: clamp(16px, 2vw, 24px) clamp(18px, 3vw, 36px);
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 3vw, 28px);
+      color: var(--text);
+    }
+    .topbar button,
+    .topbar .icon-button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .topbar button:hover,
+    .topbar .icon-button:hover {
+      background: rgba(70, 93, 48, 0.12);
+    }
+    .topbar .title {
+      font-weight: 600;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+    }
+    .topbar .tags {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--pill);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .topbar .spacer {
+      flex: 1;
+    }
+    .surface {
+      width: min(1100px, 100%);
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      padding: clamp(20px, 3vw, 40px);
+      display: grid;
+      gap: clamp(24px, 4vw, 40px);
+      margin-bottom: 48px;
+      box-shadow: 0 32px 60px rgba(63, 74, 40, 0.12);
+    }
+    .hero {
+      display: grid;
+      gap: clamp(20px, 4vw, 48px);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: stretch;
+    }
+    .hero-image {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(107, 136, 78, 0.55), rgba(220, 231, 181, 0.3)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=60') center/cover;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 28px;
+    }
+    .hero-image::after {
+      content: 'Blog';
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .hero-copy {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+    }
+    .hero-copy p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent-dark);
+      box-shadow: 0 18px 30px rgba(48, 68, 29, 0.24);
+    }
+    .secondary-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(63, 74, 40, 0.4), transparent);
+    }
+    .form-panel {
+      background: var(--surface-strong);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: clamp(20px, 3vw, 36px);
+      display: grid;
+      gap: 24px;
+    }
+    .form-panel h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    form {
+      display: grid;
+      gap: 20px;
+    }
+    label {
+      display: grid;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    input[type="text"],
+    textarea {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.85);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      resize: vertical;
+    }
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(69, 93, 48, 0.25);
+    }
+    textarea.json-input {
+      min-height: 160px;
+      font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .generate-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .generate-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    .generate-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .output {
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: #fffef9;
+      border-radius: 20px;
+      border: 1px solid rgba(63, 74, 40, 0.12);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+      background: #283119;
+      color: #f2f5e9;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+    .hidden {
+      display: none !important;
+    }
+    @media (max-width: 720px) {
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      .topbar .spacer {
+        display: none;
+      }
+      .surface {
+        margin: 0 12px 32px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button aria-label="Back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <div class="title">Nogi Weekly Remix</div>
+    <div class="tags">
+      <span class="pill">EXPERIMENT</span>
+      <span style="font-size:0.85rem; color:var(--text-muted);">Draft</span>
+      <span class="pill" style="background:#dfe0fd; color:#353680;">Web</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-button" aria-label="Share">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+    <button class="icon-button" aria-label="Settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.06a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.06a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+  </header>
+
+  <main class="surface">
+    <section class="hero">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>Weekly News Remix</h1>
+        <p>
+          Research-ready snippetsから乃木坂46週刊ニュースを再構築。ブラウザからサマリー生成、SNS導線、WordPress 用ペイロードまで一気通貫でプレビューします。
+        </p>
+        <div class="cta-group">
+          <button type="button" class="cta-btn" id="start-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Start
+          </button>
+          <a class="secondary-link" href="#form-panel">テンプレートを見る →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="form-panel hidden" id="form-panel">
+      <h2>
+        週刊ニュース入力パネル
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">必要な項目を調整して「生成」してください</span>
+      </h2>
+      <form id="generator-form">
+        <label>
+          週ラベル (ISO 形式)
+          <input type="text" id="week-label" name="week_label" placeholder="2025-10-16" />
+        </label>
+
+        <label>
+          ニュース項目 (JSON 配列)
+          <textarea id="items" class="json-input" placeholder='[
+  {
+    "title": "乃木坂46、新曲リリース決定",
+    "url": "https://example.com/news1",
+    "content": "乃木坂46の新曲が来月リリースされることが発表された。"
+  }
+]'></textarea>
+        </label>
+
+        <label>
+          SNS リンク (JSON オブジェクト)
+          <textarea id="sns-links" class="json-input" placeholder='{
+  "X (Twitter)": "https://twitter.com/nogizaka46"
+}'></textarea>
+        </label>
+
+        <div class="form-actions">
+          <div class="toggles">
+            <label>
+              <input type="checkbox" id="auto-scrape" /> 自動スクレイプ
+            </label>
+            <label>
+              <input type="checkbox" id="export" /> Markdown/JSON 保存
+            </label>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <button type="submit" class="generate-btn" id="submit-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+              生成する
+            </button>
+            <span id="status" class="status">Ready.</span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="output hidden" id="output-section">
+      <div class="card">
+        <h3>生成されたドラフト</h3>
+        <pre id="draft-output"></pre>
+      </div>
+      <div class="card">
+        <h3>WordPress ペイロード</h3>
+        <pre id="payload-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const formPanel = document.getElementById('form-panel');
+    const startBtn = document.getElementById('start-btn');
+    const form = document.getElementById('generator-form');
+    const statusEl = document.getElementById('status');
+    const outputSection = document.getElementById('output-section');
+    const draftOutput = document.getElementById('draft-output');
+    const payloadOutput = document.getElementById('payload-output');
+    const submitBtn = document.getElementById('submit-btn');
+
+    startBtn.addEventListener('click', () => {
+      formPanel.classList.remove('hidden');
+      formPanel.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function parseJSON(value, fallback) {
+      if (!value.trim()) return fallback;
+      try {
+        return JSON.parse(value);
+      } catch (err) {
+        throw new Error('JSON の解析に失敗しました: ' + err.message);
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      statusEl.textContent = '送信中…';
+      submitBtn.disabled = true;
+
+      try {
+        const weekLabel = document.getElementById('week-label').value.trim();
+        const items = parseJSON(document.getElementById('items').value, []);
+        const snsLinks = parseJSON(document.getElementById('sns-links').value, {});
+        const autoScrape = document.getElementById('auto-scrape').checked;
+        const exportFlag = document.getElementById('export').checked;
+
+        const response = await fetch('/weekly-news', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            week_label: weekLabel || undefined,
+            items,
+            sns_links: snsLinks,
+            auto_scrape: autoScrape,
+            export: exportFlag
+          })
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`API Error (${response.status}): ${errorText}`);
+        }
+
+        const payload = await response.json();
+        draftOutput.textContent = JSON.stringify(payload.draft, null, 2);
+        payloadOutput.textContent = JSON.stringify(payload.wordpress_payload, null, 2);
+        outputSection.classList.remove('hidden');
+        statusEl.textContent = '生成が完了しました。';
+      } catch (error) {
+        console.error(error);
+        statusEl.textContent = error.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

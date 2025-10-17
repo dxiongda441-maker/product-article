@@ -1,0 +1,30 @@
+# Python venv and virtualenv folders
+.venv/
+venv/
+
+# Embedded runtime folders
+python311/
+
+# Bytecode and cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Test cache
+.pytest_cache/
+
+# Output artifacts
+output/
+
+# Editor/IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
